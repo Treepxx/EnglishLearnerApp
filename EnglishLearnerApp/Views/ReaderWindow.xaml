@@ -1,0 +1,181 @@
+﻿<Page x:Class="EnglishLearnerApp.Views.ReaderWindow"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:EnglishLearnerApp.Views"
+      mc:Ignorable="d" 
+      d:DesignHeight="720" d:DesignWidth="1000"
+      Title="ReaderWindow"
+      Background="{StaticResource PageBackground}">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="← Назад" 
+                    Click="Back_Click" 
+                    Style="{StaticResource MenuButtonStyle}" 
+                    Width="120" 
+                    HorizontalAlignment="Left"
+                    Grid.Column="0"/>
+
+            <TextBlock x:Name="TitleLabel" 
+                       Text="Story Title" 
+                       FontSize="28" 
+                       FontWeight="Bold" 
+                       Foreground="{StaticResource DarkCoffee}" 
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center"
+                       Grid.Column="1"
+                       Margin="0,0,120,0"/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="20" Padding="10">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" Opacity="0.05" ShadowDepth="5"/>
+            </Border.Effect>
+
+            <ScrollViewer x:Name="TextScrollViewer" 
+                          ScrollChanged="TextScrollViewer_ScrollChanged"
+                          VerticalScrollBarVisibility="Auto"
+                          Padding="40,20,40,20">
+
+                <StackPanel x:Name="ParagraphsStackPanel"/>
+            </ScrollViewer>
+        </Border>
+
+        <Popup x:Name="TranslationPopup" 
+               StaysOpen="True" AllowsTransparency="True"
+               Placement="Bottom"
+               VerticalOffset="6" 
+               PopupAnimation="Fade">
+
+            <Border Background="White" 
+                    CornerRadius="14" 
+                    Padding="16,12,16,14" 
+                    BorderBrush="#FF8C00" 
+                    BorderThickness="2"
+                    Width="290">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="15" Opacity="0.12" ShadowDepth="3"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="PopupOriginalWord" 
+               Grid.Column="0"
+               FontSize="22" 
+               FontWeight="Bold" 
+               Foreground="#D35400" 
+               VerticalAlignment="Center"
+               TextTrimming="CharacterEllipsis"/>
+
+                        <StackPanel Grid.Column="1" 
+                Orientation="Horizontal" 
+                VerticalAlignment="Top" 
+                HorizontalAlignment="Left"
+                Margin="0,-8,0,0">
+                            <Button Width="36" Height="36" Click="PlayAudio_Click" ToolTip="Прослушать" Margin="0,0,6,0">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="btnBorder" Background="Transparent" CornerRadius="18">
+                                            <TextBlock Text="🔊" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="btnBorder" Property="Background" Value="#FFF3E0"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+
+                            <Button Width="32" Height="32" Click="AddToDictionary_Click" ToolTip="В словарь" Margin="0,0,7,0">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="btnBorder" Background="Transparent" CornerRadius="21">
+                                            <TextBlock Text="🔖" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="btnBorder" Property="Background" Value="#FFF3E0"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+
+                            <Button Width="36" Height="36" Click="ClosePopup_Click" ToolTip="Закрыть">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="btnBorder" Background="Transparent" CornerRadius="18">
+                                            <TextBlock x:Name="btnText" Text="✕" FontSize="15" FontWeight="Bold" Foreground="Gray" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="btnBorder" Property="Background" Value="#FFEBEE"/>
+                                                <Setter TargetName="btnText" Property="Foreground" Value="Red"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="PopupTranslationText" 
+                               Grid.Row="1"
+                               FontSize="16" 
+                               FontWeight="SemiBold" 
+                               Foreground="#5D4037" 
+                               TextWrapping="Wrap"/>
+                </Grid>
+            </Border>
+        </Popup>
+        <Border x:Name="NotificationSnackbar"
+                Grid.Row="1"
+                Background="#D35400" CornerRadius="12"
+                Padding="20,12"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,30" 
+                Visibility="Collapsed" 
+                Opacity="0">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="12" Opacity="0.2" ShadowDepth="3"/>
+            </Border.Effect>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="✨ " 
+                           Foreground="#FFC107" FontSize="20" 
+                           VerticalAlignment="Center" 
+                           Margin="0,0,6,0"/>
+
+                <TextBlock x:Name="NotificationText" 
+                           Foreground="White" 
+                           FontSize="15" 
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

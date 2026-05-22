@@ -1,0 +1,18 @@
+[
+  {
+    "Title": "First Step",
+    "Level": "A2",
+    "Progress": 92,
+    "IsFavorite": true,
+    "FilePath": "Texts/the_last_leaf.md",
+    "ImagePath": "images/the_last_leaf.jpeg"
+  },
+  {
+    "Title": "The gift of the Magi",
+    "Level": "B2",
+    "Progress": 0,
+    "IsFavorite": false,
+    "FilePath": "Texts/the_gift_of_the_Magi.md",
+    "ImagePath": "images/The-Gift-of-the-Magi.jpeg"
+  }
+]
